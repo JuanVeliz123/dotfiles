@@ -72,3 +72,10 @@ source <(fzf --zsh)
 eval "$(zoxide init zsh)"
 eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/theme.omp.json)"
 
+
+# Source all custom scripts
+if [ -d ~/.config/scripts ]; then
+  for script in ~/.config/scripts/*.sh; do
+    [ -f "$script" ] && source "$script"
+  done
+fi
