@@ -7,12 +7,13 @@ k9s:
   noExitOnCtrlC: false
   ui:
     enableMouse: false
-    headless: false
     logoless: false
     crumbsless: false
     reactive: false
     noIcons: false
+    headless: true
     defaultsToFullScreen: true
+    skin: base
   skipLatestRevCheck: false
   disablePodCounting: false
   shellPod:
@@ -39,5 +40,3 @@ k9s:
     memory:
       critical: 90
       warn: 70
-  ui:
-    skin: base

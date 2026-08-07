@@ -1,4 +1,4 @@
-plugin:
+plugins:
   # See https://k9scli.io/topics/plugins/
   raw-logs-follow:
     shortCut: Ctrl-L
@@ -53,3 +53,31 @@ plugin:
     - $NAMESPACE
     - --context
     - $CONTEXT
+  lazytail-follow:
+    shortCut: Ctrl-T
+    description: "logs -f > lazytail"
+    scopes:
+    - po
+    command: bash
+    background: true
+    args:
+    - -c
+    - >-
+      setsid nohup bash -c
+      'kubectl logs -f $NAME -n $NAMESPACE --context $CONTEXT --all-containers=true --prefix
+      | lazytail -n $NAMESPACE-$NAME --raw'
+      </dev/null >/dev/null 2>&1 &
+  lazytail-follow-container:
+    shortCut: Ctrl-T
+    description: "logs -f > lazytail"
+    scopes:
+    - containers
+    command: bash
+    background: true
+    args:
+    - -c
+    - >-
+      setsid nohup bash -c
+      'kubectl logs -f $POD -c $NAME -n $NAMESPACE --context $CONTEXT
+      | lazytail -n $POD-$NAME --raw'
+      </dev/null >/dev/null 2>&1 &
